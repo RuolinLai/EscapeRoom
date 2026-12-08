@@ -3,6 +3,8 @@ A point and click puzzle video game about escaping a room.
 
 You wake up in a dark room with a locked door. Look around, collect items, fix what's broken, and find the code to get out.
 
+### 🎮 [Play it in your browser](https://ruolinlai.github.io/EscapeRoom/)
+
 ![The room with the lights off](screenshots/room%28light_off%29.png)
 
 ## Features
@@ -45,7 +47,9 @@ Messages at the top of the screen tell you when something is locked, broken, or 
 
 ## Running the Game
 
-The game is built with [Godot Engine](https://godotengine.org/) **4.7**.
+The easiest way to play is the [browser version](https://ruolinlai.github.io/EscapeRoom/). No download needed.
+
+To run it from source instead: the game is built with [Godot Engine](https://godotengine.org/) **4.7**.
 
 1. Download and install Godot 4.7 (or newer).
 2. Clone this repository:
@@ -58,6 +62,7 @@ The game is built with [Godot Engine](https://godotengine.org/) **4.7**.
 ## Project Structure
 
 ```
+docs/           # Web build of the game, published with GitHub Pages
 new-game-project/
 ├── assets/     # Room backgrounds, objects, items, and UI images
 ├── scenes/     # Godot scenes (.tscn): walls, ceiling, floor, puzzles, UI
