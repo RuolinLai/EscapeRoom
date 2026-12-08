@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dgfb8pm5ejheo" path="res://scenes/left_arrow.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://22cxivm0arbp" path="res://scenes/background_4.tscn" id="4_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://cs0hfft44bjia" path="res://scenes/down_arrow.tscn" id="5_37s47"]
-[ext_resource type="PackedScene" uid="uid://dngbvau0ir4v7" path="res://scenes/cabinet‌.tscn" id="5_gee14"]
+[ext_resource type="PackedScene" uid="uid://dngbvau0ir4v7" path="res://scenes/cabinet.tscn" id="5_gee14"]
 [ext_resource type="PackedScene" uid="uid://dcxup5dmraoxm" path="res://scenes/wire.tscn" id="5_vtaks"]
 [ext_resource type="PackedScene" uid="uid://b3y5cfs1q2po8" path="res://scenes/circuit_scene.tscn" id="6_trtic"]
 [ext_resource type="PackedScene" uid="uid://csdh50j6r6k7g" path="res://scenes/confirm_button.tscn" id="7_ca42v"]
@@ -148,19 +148,19 @@ scale = Vector2(1.3, 1.3)
 layer = -99
 visible = false
 
-[node name="cabinet‌" parent="background2" unique_id=899625525 node_paths=PackedStringArray("key", "wire", "game") instance=ExtResource("5_gee14")]
+[node name="cabinet" parent="background2" unique_id=899625525 node_paths=PackedStringArray("key", "wire", "game") instance=ExtResource("5_gee14")]
 position = Vector2(1185, 851.00006)
 scale = Vector2(1.2, 1.2)
 key = NodePath("../../background4/key")
 wire = NodePath("wire")
 game = NodePath("../..")
 
-[node name="wire" parent="background2/cabinet‌" unique_id=438322221 node_paths=PackedStringArray("cabinet‌") instance=ExtResource("5_vtaks")]
+[node name="wire" parent="background2/cabinet" unique_id=438322221 node_paths=PackedStringArray("cabinet") instance=ExtResource("5_vtaks")]
 visible = false
 z_index = 1
 position = Vector2(-6, -18)
 scale = Vector2(0.8, 0.8)
-"cabinet‌" = NodePath("..")
+"cabinet" = NodePath("..")
 
 [node name="background3" parent="." unique_id=2053305194 instance=ExtResource("3_p57ef")]
 layer = -98

@@ -36,5 +36,3 @@ visible = false
 position = Vector2(2.0000038, 1.0000038)
 scale = Vector2(5.546875, 5.375)
 texture = SubResource("GradientTexture2D_sxadb")
-
-[connection signal="input_event" from="." to="." method="_on_input_event"]

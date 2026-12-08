@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcxup5dmraoxm"]
 
-[ext_resource type="Script" uid="uid://cswr504jx26i8" path="res://scenes/wire.gd" id="1_5mfbr"]
+[ext_resource type="Script" uid="uid://cswr504jx26i8" path="res://scripts/wire.gd" id="1_5mfbr"]
 [ext_resource type="Texture2D" uid="uid://dfpu06sikdbip" path="res://assets/wire.png" id="2_a3040"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sxadb"]
@@ -34,5 +34,3 @@ visible = false
 position = Vector2(2.0000038, 1.0000038)
 scale = Vector2(5.546875, 5.375)
 texture = SubResource("GradientTexture2D_5mfbr")
-
-[connection signal="input_event" from="." to="." method="_on_input_event"]

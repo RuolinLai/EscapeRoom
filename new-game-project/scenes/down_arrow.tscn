@@ -18,5 +18,3 @@ texture = ExtResource("2_8k7ml")
 position = Vector2(-6, -8)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_l7s25")
-
-[connection signal="input_event" from="." to="." method="_on_input_event"]

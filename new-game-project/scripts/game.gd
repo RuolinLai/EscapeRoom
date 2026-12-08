@@ -2,94 +2,94 @@ extends Node2D
 
 var inventory_items = [[null, null], [null, null], [null, null], [null, null], [null, null], [null, null]]
 
-# 背包容器（专门放物品的 2D 节点）
+# Inventory container (2D node that holds the items)
 @onready var inventory_container = $InventoryContainer
 
-# ============== 布局参数（根据你的格子调整） ==============
-const SLOT_X = 208          # 每个格子宽高
+# ============== Layout parameters (adjust to match your slots) ==============
+const SLOT_X = 208          # Width/height of each slot
 const SLOT_Y = 211
-const START_X = 1607            # 第一个格子中心 X 偏移（相对于容器）
-const START_Y = 105            # 第一个格子中心 Y 偏移
+const START_X = 1607            # X offset of the first slot's center (relative to the container)
+const START_Y = 105            # Y offset of the first slot's center
 const COLUMNS = 2
 const ROWS = 6
 
 
 func add_item(item_node: Node2D):
-	# 遍历找第一个空格
+	# Loop to find the first empty slot
 	for row in range(ROWS):
 		for col in range(COLUMNS):
 			if inventory_items[row][col] == null:
-				# ----- 1. 把物品移到背包容器里 -----
-				# 第二个参数 true = 保持世界位置不变（防止瞬移）
+				# ----- 1. Move the item into the inventory container -----
+				# Second argument true = keep the global position (prevents teleporting)
 				item_node.reparent(inventory_container, true)
 				
-				# ----- 2. 计算格子中心坐标（相对于 InventoryContainer）-----
+				# ----- 2. Calculate the slot center (relative to InventoryContainer) -----
 				var pos_x = START_X + col * SLOT_X
 				var pos_y = START_Y + row * SLOT_Y
 				item_node.global_position = Vector2(pos_x, pos_y)
 				Global.item_pos[item_node.name] = [row , col]
 				
-				# ----- 3. 确保碰撞体是激活的（点它！）-----
+				# ----- 3. Make sure the collision shape is enabled (so it can be clicked!) -----
 				if item_node.has_node("CollisionShape2D"):
 					item_node.get_node("CollisionShape2D").disabled = false
 				
-				# ----- 4. 把节点存进数组 -----
+				# ----- 4. Store the node in the array -----
 				inventory_items[row][col] = item_node
 				
-				print("物品 ", item_node.name, " 放入背包：行", row, " 列", col)
+				print("Item ", item_node.name, " added to inventory: row ", row, ", col ", col)
 				return true
 	
-	print("背包满了！")
+	print("Inventory is full!")
 	return false
 
-# 使用/取出物品
+# Use / remove an item
 func use_item(row, col):
 	var item = inventory_items[row][col]
 	if item == null:
 		return false
 	item.queue_free()
 	
-	# 从数组清空
+	# Clear it from the array
 	inventory_items[row][col] = null
 	
 	
-	print("取出物品：", item.name)
+	print("Removed item: ", item.name)
 	return true
 	
 #---------------------------------------------------------
 
-# 所有面的名称（顺序索引：0~5）
+# Names of all faces (index order: 0-5)
 var face_names = ["background1" , "background2" , "background3" , "background4", "ceiling", "floor"]
 var current = 0
-# 进入天花板或地板时，记录是从哪面墙进来的（0~3）
+# When entering the ceiling or floor, remember which wall we came from (0-3)
 var entry_wall = 0
 
-# 墙的固定跳转：上→天花板(4)，下→地板(5)，左/右→相邻墙（循环）
-# 对于墙，四个方向的返回值是目标索引
+# Fixed transitions from walls: up -> ceiling (4), down -> floor (5), left/right -> adjacent wall (wraps around)
+# For walls, each of the four directions returns the target index
 func wall_target(wall_idx, direction):
 	match direction:
-		"up":   return 4          # 天花板
-		"down": return 5          # 地板
+		"up":   return 4          # Ceiling
+		"down": return 5          # Floor
 		"left": return (wall_idx - 1 + 4) % 4
 		"right": return (wall_idx + 1) % 4
 	return -1
 
-# 天花板映射表：由入口墙决定四个方向的出口墙（0~3）
+# Ceiling map: the entry wall determines the exit wall (0-3) for each direction
 var ceiling_map = {
-	0: {"up": 2, "down": 0, "left": 3, "right": 1},  # 从 bg1 进入
-	1: {"up": 3, "down": 1, "left": 0, "right": 2},  # 从 bg2 进入
-	2: {"up": 0, "down": 2, "left": 1, "right": 3},  # 从 bg3 进入
-	3: {"up": 1, "down": 3, "left": 2, "right": 0},  # 从 bg4 进入
+	0: {"up": 2, "down": 0, "left": 3, "right": 1},  # Entered from bg1
+	1: {"up": 3, "down": 1, "left": 0, "right": 2},  # Entered from bg2
+	2: {"up": 0, "down": 2, "left": 1, "right": 3},  # Entered from bg3
+	3: {"up": 1, "down": 3, "left": 2, "right": 0},  # Entered from bg4
 }
 
-# 地板映射表（这里采用与天花板相同的逻辑，你可以按需修改）
+# Floor map (uses the same logic as the ceiling; modify as needed)
 var floor_map = {
-	0: {"up": 0, "down": 2, "left": 3, "right": 1},   # 从 bg1 进入
-	1: {"up": 1, "down": 3, "left": 0, "right": 2},   # 从 bg2 进入
-	2: {"up": 2, "down": 0, "left": 1, "right": 3},   # 从 bg3 进入
-	3: {"up": 3, "down": 1, "left": 2, "right": 0},   # 从 bg4 进入
+	0: {"up": 0, "down": 2, "left": 3, "right": 1},   # Entered from bg1
+	1: {"up": 1, "down": 3, "left": 0, "right": 2},   # Entered from bg2
+	2: {"up": 2, "down": 0, "left": 1, "right": 3},   # Entered from bg3
+	3: {"up": 3, "down": 1, "left": 2, "right": 0},   # Entered from bg4
 }
-# 注意：地板的方向可自由设置，上面的规则是：按上回到入口墙，按下到对面的墙，左右相邻。
+# Note: floor directions can be set freely. The rule above is: up returns to the entry wall, down goes to the opposite wall, left/right go to adjacent walls.
 @onready var start_scene = get_node("/root/game/start_scene")
 
 func _ready():
@@ -97,7 +97,7 @@ func _ready():
 
 func move(direction: String):
 	var target = -1
-	if current < 4:  # 墙
+	if current < 4:  # Wall
 		match direction:
 			"up": target = 4
 			"down": target = 5
@@ -105,10 +105,10 @@ func move(direction: String):
 			"right": target = (current + 1) % 4
 		if target == 4 or target == 5:
 			entry_wall = current
-	elif current == 4:  # 天花板
+	elif current == 4:  # Ceiling
 		if entry_wall in ceiling_map:
 			target = ceiling_map[entry_wall][direction]
-	elif current == 5:  # 地板
+	elif current == 5:  # Floor
 		if entry_wall in floor_map:
 			target = floor_map[entry_wall][direction]
 	if target != -1 and target != current:
@@ -127,10 +127,10 @@ func _input(event):
 
 
 func switch_to(new_index):
-	# 隐藏当前面
+	# Hide the current face
 	get_node(face_names[current]).visible = false
-	# 显示目标面
+	# Show the target face
 	get_node(face_names[new_index]).visible = true
 	current = new_index
-	# 如果新面是墙，不需要额外操作；如果是天花板/地板，entry_wall 已经记录
-	print("当前面：", face_names[current], " (入口墙：", face_names[entry_wall] if current >=4 else "无", ")")
+	# If the new face is a wall, nothing else is needed; if it's the ceiling/floor, entry_wall has already been recorded
+	print("Current face: ", face_names[current], " (entry wall: ", face_names[entry_wall] if current >=4 else "none", ")")

@@ -7,9 +7,9 @@ extends Area2D
 
 
 func _input_event(viewport, event, shape_idx):
-	# 判断是不是鼠标左键点击
+	# Check whether this is a left mouse click
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		# 获取父节点（也就是 circuit scene CanvasLayer），把它隐藏
+		# Get the parent node (the circuit scene CanvasLayer) and hide it
 		get_parent().visible = false
 		up_arrow.visible = true
 		down_arrow.visible = true

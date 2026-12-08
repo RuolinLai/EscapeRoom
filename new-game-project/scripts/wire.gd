@@ -10,7 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-@export var cabinet‌: Area2D
+@export var cabinet: Area2D
 @onready var game = get_node("/root/game")
 var is_picked = false
 func _input_event(viewport, event, shape_idx):
